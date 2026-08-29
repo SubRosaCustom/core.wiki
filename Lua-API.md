@@ -1,0 +1,69 @@
+# Lua API
+
+SRCC combines two Lua API layers:
+
+1. Native functions and types exposed by the SRC client.
+2. High-level helpers added by SRCC.
+
+The current API definitions are kept in these files:
+
+- [`globals.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/globals.lua)
+- [`types.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/types.lua)
+- [`hook_meta.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/hook_meta.lua)
+
+Use those files with Lua Language Server. They contain the current parameters, return types, fields, and read-only rules.
+
+## Common globals
+
+`client` contains local player, human, camera, and game state.
+
+`renderer` draws text, rectangles, textures, models, and other client graphics.
+
+`players`, `humans`, `items`, `vehicles`, and `trafficCars` let client Lua read current game objects.
+
+`itemTypes` and `vehicleTypes` contain stock types and types sent by the server.
+
+`physics` provides level, human, and vehicle intersection checks.
+
+`Texture` loads and owns client textures.
+
+`particle` creates named particle emitters.
+
+## SRCC helpers
+
+`hook` registers and runs client hooks.
+
+`input` owns named key bindings.
+
+`blips` owns map marker data.
+
+`loadConfig()` reads `config.yml` or another synced YAML file.
+
+`discoverNewPlugins()` finds plugin and mode files added after startup.
+
+`onServerEvent(name, function)` registers a server-to-client event handler.
+
+`emitServerEvent(name, ...)` sends an event to server Lua.
+
+`blob(bytes)` wraps raw bytes for a named event.
+
+## Internal functions
+
+Names that start with `__src_` connect SRCC to the native client runtime. Plugins should not call them.
+
+Examples include:
+
+```text
+__src_dispatch_hook
+__src_dispatch_keybind
+__src_emit_server_event
+__src_apply_plugin_patch
+__src_list_scripts
+__src_read_file
+```
+
+They can change when the client runtime contract changes. Use the public SRCC functions instead.
+
+## Read-only values
+
+Some native fields are read-only because the game owns them. Lua Language Server shows this in the metadata. Do not use `pcall` to hide an invalid write; check the API definition and use the function that owns the change.
