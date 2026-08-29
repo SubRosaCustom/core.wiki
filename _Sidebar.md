@@ -6,6 +6,7 @@
 - [Plugins and modes](Plugins-and-modes)
 - [Hooks and events](Hooks-and-events)
 - [Lua API](Lua-API)
+- [Type reference](Type-reference)
 - [Plugin API](Plugin-API)
 - [Hook API](Hook-API)
 - [Input and blips](Input-and-blips)

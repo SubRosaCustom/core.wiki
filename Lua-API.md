@@ -71,6 +71,7 @@ Some native fields are read-only because the game owns them. Lua Language Server
 ## API guides
 
 - [Plugin API](Plugin-API)
+- [Type reference](Type-reference)
 - [Hook API](Hook-API)
 - [Input and blips](Input-and-blips)
 - [Drawing and models](Drawing-and-models)
