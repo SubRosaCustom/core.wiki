@@ -6,6 +6,14 @@
 - [Plugins and modes](Plugins-and-modes)
 - [Hooks and events](Hooks-and-events)
 - [Lua API](Lua-API)
+- [Plugin API](Plugin-API)
+- [Hook API](Hook-API)
+- [Input and blips](Input-and-blips)
+- [Drawing and models](Drawing-and-models)
+- [Sounds and particles](Sounds-and-particles)
+- [Game objects](Game-objects)
+- [Math, physics, and textures](Math-physics-and-textures)
+- [Events and binary data](Events-and-binary-data)
 - [Troubleshooting](Troubleshooting)
 
 ## SRC

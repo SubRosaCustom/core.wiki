@@ -1,0 +1,118 @@
+# Input and blips
+
+## Bind a toggle key
+
+A toggle callback runs on press and release:
+
+```lua
+plugin:addEnableHandler(function()
+	input:bind("menu_key", 63, function(player, pressed)
+		if pressed then
+			menu_open = not menu_open
+		end
+	end, true, 20)
+end)
+```
+
+The arguments are the bind name, scancode, callback, toggle mode, and priority. Lower priorities run first.
+
+## Bind every key state
+
+Pass `false` for toggle mode:
+
+```lua
+input:bind("hold_action", 64, function(player, state)
+	if state == input.state.begin then
+		print("pressed")
+	elseif state == input.state.current then
+		print("held")
+	elseif state == input.state.ended then
+		print("released")
+	end
+end, false, 20)
+```
+
+The state values are:
+
+```text
+input.state.begin   0
+input.state.ended   1
+input.state.current 2
+```
+
+## Remove a bind
+
+```lua
+plugin:addDisableHandler(function()
+	input:removeBind("menu_key")
+	input:removeBind("hold_action")
+end)
+```
+
+Bind names are global inside SRCC. Prefix them with your plugin name to avoid a collision.
+
+## Add a blip
+
+```lua
+blips:add("shop", {
+	worldX = 120,
+	worldZ = -45,
+	r = 0.2,
+	g = 0.8,
+	b = 1.0,
+	a = 1.0,
+	size = 2.0,
+	shape = blips.shape.diamond,
+	clamp = true,
+})
+```
+
+Available shapes are `square`, `rectangle`, `diamond`, `circle`, and `arrow`.
+
+Use `yaw` for an arrow or rectangle:
+
+```lua
+blips:add("vehicle", {
+	worldX = vehicle.pos.x,
+	worldZ = vehicle.pos.z,
+	shape = blips.shape.arrow,
+	yaw = 1.2,
+})
+```
+
+## Use an icon
+
+```lua
+local shop_icon = Texture.loadFromFile("texture/shop.png")
+
+blips:add("shop", {
+	worldX = 120,
+	worldZ = -45,
+	icon = shop_icon,
+	size = 3,
+})
+```
+
+## Update a blip
+
+```lua
+blips:update("vehicle", {
+	worldX = vehicle.pos.x,
+	worldZ = vehicle.pos.z,
+})
+```
+
+Only supplied fields change.
+
+## Read or remove a blip
+
+```lua
+local marker = blips:get("shop")
+if marker then
+	print(marker.worldX, marker.worldZ)
+end
+
+blips:remove("shop")
+```
+
+Remove plugin-owned blips in a disable handler.

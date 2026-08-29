@@ -66,4 +66,15 @@ They can change when the client runtime contract changes. Use the public SRCC fu
 
 ## Read-only values
 
-Some native fields are read-only because the game owns them. Lua Language Server shows this in the metadata. Do not use `pcall` to hide an invalid write; check the API definition and use the function that owns the change.
+Some native fields are read-only because the game owns them. Lua Language Server shows this in the metadata. Do not use `pcall` to hide an invalid write. Check the API definition and use the function that owns the change.
+
+## API guides
+
+- [Plugin API](Plugin-API)
+- [Hook API](Hook-API)
+- [Input and blips](Input-and-blips)
+- [Drawing and models](Drawing-and-models)
+- [Sounds and particles](Sounds-and-particles)
+- [Game objects](Game-objects)
+- [Math, physics, and textures](Math-physics-and-textures)
+- [Events and binary data](Events-and-binary-data)
