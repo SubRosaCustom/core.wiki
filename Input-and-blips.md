@@ -80,6 +80,8 @@ blips:add("vehicle", {
 })
 ```
 
+Shape rotation follows the map. `yaw` adds an offset in radians.
+
 ## Use an icon
 
 ```lua
@@ -90,8 +92,25 @@ blips:add("shop", {
 	worldZ = -45,
 	icon = shop_icon,
 	size = 3,
+	yaw = 1.2,
+	rotateWithMap = true,
 })
 ```
+
+Set `rotateWithMap` to `true` when the icon must rotate with the map. `yaw` adds an offset in radians.
+
+## Use text
+
+```lua
+blips:add("meeting", {
+	worldX = 120,
+	worldZ = -45,
+	text = "Meet here",
+	size = 12,
+})
+```
+
+Text is drawn when the blip has no valid icon. If neither an icon nor text is available, the selected shape is drawn.
 
 ## Update a blip
 

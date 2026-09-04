@@ -152,12 +152,23 @@ plugin:addHook("DrawMenuItems", function()
 	amount = renderer.menu.intSlider("Amount", amount, 0, 10)
 	name = renderer.menu:textInput("Name", name, 32)
 
+	renderer.menu.nextMenuItemDisabled = not enabled
+	if renderer.menu:button("Reset") then
+		reset_settings()
+	end
+
 	if renderer.menu:button("Apply") then
 		apply_settings()
 	end
+
+	renderer.menu:label("Restart required", 512, 540, 1, 5)
 end)
 ```
 
-Call `checkbox`, `intSlider`, `floatSlider`, and `comboBox` with a dot. Call `text`, `button`, `textInput`, `measureTextWidth`, and `focusNext` with a colon.
+Call `checkbox`, `intSlider`, `floatSlider`, and `comboBox` with a dot. Call `text`, `label`, `button`, `textInput`, `measureTextWidth`, and `focusNext` with a colon.
+
+Set `nextMenuItemDisabled` before a native menu item to disable that item. The value resets after the item is created.
+
+`label` queues text at a screen position. The text is rendered after the menu items. Its arguments are text, X, Y, scale, and text alignment flags.
 
 Use `beginScrollablePanel` and `endScrollablePanel` around menu items that need a clipped scrolling area.
