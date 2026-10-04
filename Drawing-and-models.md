@@ -138,7 +138,7 @@ renderer:unloadFont(custom_font)
 
 ## Native menu widgets
 
-Use `renderer.menu` only inside `DrawMenuItems` or `PostDrawMenuItems`.
+Draw `renderer.menu` widgets inside a native menu hook, such as `DrawPlayerMenus` or `DrawMenuItems`.
 
 ```lua
 local enabled = true
@@ -148,8 +148,8 @@ local name = "Test"
 plugin:addHook("DrawMenuItems", function()
 	renderer.menu:text("Example settings")
 
-	enabled = renderer.menu.checkbox("Enabled", enabled)
-	amount = renderer.menu.intSlider("Amount", amount, 0, 10)
+	enabled = renderer.menu:checkbox("Enabled", enabled)
+	amount = renderer.menu:intSlider("Amount", amount, 0, 10)
 	name = renderer.menu:textInput("Name", name, 32)
 
 	renderer.menu.nextMenuItemDisabled = not enabled
@@ -165,7 +165,7 @@ plugin:addHook("DrawMenuItems", function()
 end)
 ```
 
-Call `checkbox`, `intSlider`, `floatSlider`, and `comboBox` with a dot. Call `text`, `label`, `button`, `textInput`, `measureTextWidth`, and `focusNext` with a colon.
+Call menu methods with a colon, including `renderer.menu:comboBox(label, selectedIndex, options)`. Combo box options must be a dense Lua array starting at index 1; the selected index is zero-based (0 selects the first option).
 
 Set `nextMenuItemDisabled` before a native menu item to disable that item. The value resets after the item is created.
 
