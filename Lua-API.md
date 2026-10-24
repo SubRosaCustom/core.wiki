@@ -7,9 +7,9 @@ SRCC combines two Lua API layers:
 
 API definitions for the checked published revision are kept in these files; consult [Versions and compatibility](Versions-and-compatibility) before using newer main-branch metadata:
 
-- [`globals.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/globals.lua)
-- [`types.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/types.lua)
-- [`hook_meta.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/hook_meta.lua)
+- [`globals.lua`](https://github.com/SubRosaCustom/core/blob/47dda126fed8509bb3bd67cca68f8d9d3b22de82/.meta/template/globals.lua)
+- [`types.lua`](https://github.com/SubRosaCustom/core/blob/47dda126fed8509bb3bd67cca68f8d9d3b22de82/.meta/template/types.lua)
+- [`hook_meta.lua`](https://github.com/SubRosaCustom/core/blob/47dda126fed8509bb3bd67cca68f8d9d3b22de82/.meta/template/hook_meta.lua)
 
 Use those files with Lua Language Server. They contain the current parameters, return types, fields, and read-only rules.
 

@@ -182,6 +182,6 @@ Each `TrafficCar` can have a real vehicle in `traffic_car.vehicle`. Check for `n
 
 ## Full field list
 
-Read [`types.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/types.lua) for every field on `Player`, `Human`, `Bone`, `RigidBody`, `Item`, `ItemType`, `Vehicle`, `VehicleType`, `TrafficCar`, `Wheel`, and `TextureDescriptor`.
+Read [`types.lua`](https://github.com/SubRosaCustom/core/blob/47dda126fed8509bb3bd67cca68f8d9d3b22de82/.meta/template/types.lua) for every field on `Player`, `Human`, `Bone`, `RigidBody`, `Item`, `ItemType`, `Vehicle`, `VehicleType`, `TrafficCar`, `Wheel`, and `TextureDescriptor`.
 
 Fields marked with a lock are read-only.

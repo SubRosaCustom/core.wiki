@@ -28,7 +28,7 @@ local plugin = ...
 
 plugin.name = "Clock"
 plugin.author = "Your name"
-plugin.description = "Draws the server clock."
+plugin.description = "Draws the local client clock."
 
 plugin.defaultConfig = {
 	x = 20,
@@ -50,7 +50,7 @@ plugin:addHook("DrawUI", function()
 end)
 ```
 
-SRCC passes the plugin object as `...` when it loads the file.
+SRCC passes the plugin object as `...` when it loads the file. `os.date` uses the client machine clock and timezone here; this is not a synchronized server clock.
 
 ## Start and stop work
 

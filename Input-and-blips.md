@@ -49,7 +49,7 @@ plugin:addDisableHandler(function()
 end)
 ```
 
-Bind names are global inside SRCC. Prefix them with your plugin name to avoid a collision.
+Bind names are global inside SRCC. Prefix them with your plugin name to avoid a collision. `input:bind` rejects duplicate names; bind during enable and remove the bind during disable. Examples on this page are separate fragments unless they explicitly share state.
 
 ## Add a blip
 
@@ -87,7 +87,7 @@ Shape rotation follows the map. `yaw` adds an offset in radians.
 ```lua
 local shop_icon = Texture.loadFromFile("texture/shop.png")
 
-blips:add("shop", {
+blips:add("shop_icon", {
 	worldX = 120,
 	worldZ = -45,
 	icon = shop_icon,
@@ -134,4 +134,4 @@ end
 blips:remove("shop")
 ```
 
-Remove plugin-owned blips in a disable handler.
+Remove plugin-owned blips, including `shop_icon`, in a disable handler. Blip names are global too, and `blips:add` rejects duplicates. Use `blips:update` to change an existing marker. Place `texture/shop.png` under a selected asset owner before running the icon example.

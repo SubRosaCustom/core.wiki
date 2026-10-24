@@ -58,7 +58,7 @@ plugin:addEnableHandler(function(is_reload)
 end)
 ```
 
-SRCC calls this after it loads config and enables the plugin. `is_reload` is `true` during a plugin reload.
+SRCC calls enable handlers after it loads config, during activation. It sets `plugin.isEnabled = true` and activates hooks only after the handlers succeed. `is_reload` is `true` during a plugin reload. A failed handler leaves the plugin disabled and triggers cleanup.
 
 ## Add cleanup work
 

@@ -4,6 +4,9 @@ SRCC runs from the script directory that `rs_integration` sends to SRC clients.
 
 ## Requirements
 
+These repositories and their wikis are private at the checked baseline. Sign in with an account that has repository access to view source, wiki pages, or release downloads. A signed-out browser can show 404 even when the link is correct.
+
+
 - A working SRC server with [`rs_integration`](https://github.com/SubRosaCustom/rs_integration) and [`rs_utils`](https://github.com/SubRosaCustom/rs_utils).
 - An empty or existing `<clientRoot>/scripts` directory.
 

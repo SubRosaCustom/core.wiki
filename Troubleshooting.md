@@ -33,8 +33,10 @@ For `plugins/player_list.lua`, use:
 ```yaml
 plugins:
   player_list:
-    enabledByDefault: true
+    showPrices: true
 ```
+
+`showPrices` is an example plugin-specific setting; the plugin must read it. A config key such as `enabledByDefault` does not control core plugin enablement. Use the server commands and synced disable list for that.
 
 ## A disabled plugin starts again
 
