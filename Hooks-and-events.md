@@ -89,3 +89,7 @@ Named events support `nil`, booleans, numbers, strings, and binary values made w
 Named events do not encode Lua tables or game userdata. Encode structured data yourself or send separate supported values.
 
 Keep events small. Send large files through the normal SRC file synchronization system.
+
+## Hook return values
+
+Return `nil` to allow later handlers to run. `hook.continue` stops later handlers and reports no override; `hook.override` stops them and reports an override. A native hook may ignore override results, so check its metadata before using a return value to block game behavior.

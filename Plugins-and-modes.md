@@ -91,3 +91,11 @@ Use `config.yml` to set `defaultGameMode` when the server does not set a persist
 Use `/srcreloadplugin shop` after you change `plugins/shop.lua` or a file under `plugins/shop`.
 
 The reload calls disable handlers, clears the old hook and module state, loads the files again, then calls enable handlers. Files can still keep state in globals, so avoid global plugin state unless you want it to survive reloads.
+
+## Scope and runtime rebuilds
+
+Mode and plugin stems use ASCII letters, digits, `_`, and `-`. Disabled plugins and inactive modes do not evaluate their entry files. Put their assets under the corresponding selected owner; see the integration [scoped asset guide](https://github.com/SubRosaCustom/rs_integration/wiki/Scoped-assets).
+
+A plugin patch retains the Lua runtime and unrelated plugin state. A full runtime rebuild starts a new Lua state. `/srcreloadplugin` can become a full replay when assets, selected owners, mode, or level change; do not assume every reload preserves globals.
+
+During disable, remove input binds and blips, stop owned sound emitters, and remove references to owned resources. Core tracks event registrations made during entry evaluation and enable handlers; disabled owners do not receive those events. Registrations from later unrelated callbacks are not automatically assigned that ownership. A patch does not automatically reset every native resource pool. Full native runtime teardown clears Lua-owned state according to the installed client's lifecycle, so reacquire resources after a rebuild.

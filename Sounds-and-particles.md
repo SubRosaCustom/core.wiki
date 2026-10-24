@@ -2,10 +2,10 @@
 
 ## Load a sound
 
-Put a WAV file under the synced assets:
+Put a WAV file under an enabled client plugin owner. This example requires `scripts/plugins/alerts.lua`:
 
 ```text
-assets/sound/alert.wav
+assets/plugins/alerts/sound/alert.wav
 ```
 
 Load it once:
@@ -115,3 +115,5 @@ trail:emit(end_pos, start_pos, 1)
 ```
 
 Particle setters reject invalid values. Keep size and lifetime values above zero. Keep `maxParticles` between `1` and `2048`.
+
+Continue using the logical path `sound/alert.wav` in Lua. For mode-owned sounds, use the active mode owner instead; see the integration [scoped asset guide](https://github.com/SubRosaCustom/rs_integration/wiki/Scoped-assets). Stop emitters that your plugin owns when it disables, and reacquire resources after a full runtime rebuild.

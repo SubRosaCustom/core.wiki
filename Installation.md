@@ -48,3 +48,5 @@ If the files changed while the server was running, use `/srcrefresh`. For one ch
 5. Join and test the parts your plugins use.
 
 Do not mix `main` files from different SRCC versions. They load as one runtime and may depend on each other.
+
+Client resources need a selected mode/plugin owner; see the integration [scoped asset guide](https://github.com/SubRosaCustom/rs_integration/wiki/Scoped-assets). Installing a loose `assets/sound` or `assets/texture` directory does not make it part of the general manifest.

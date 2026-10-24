@@ -36,3 +36,5 @@ config.yml  optional client config
 ```
 
 `main/init.lua` starts the runtime. Do not replace or rename the `main` files unless you also maintain your own client Lua entry point.
+
+See [Versions and compatibility](Versions-and-compatibility) for the checked source revision and deployment limits.

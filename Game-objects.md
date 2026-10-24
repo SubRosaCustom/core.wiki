@@ -178,7 +178,7 @@ Each `TrafficCar` can have a real vehicle in `traffic_car.vehicle`. Check for `n
 
 ## Rigid body methods
 
-`bondTo`, `bondRotTo`, and `bondToLevel` are not implemented in the current client runtime. `collideLevel` also does nothing. Do not build client plugins around these methods yet.
+`bondTo`, `bondRotTo`, `bondToLevel`, and `collideLevel` are unsupported in the checked native client source (`3fe7bf6`). Calls throw Lua-visible errors; they are not harmless no-ops. The core source revision alone does not establish which native client binary a player runs. Do not build plugins around these methods without verified support in that client version.
 
 ## Full field list
 

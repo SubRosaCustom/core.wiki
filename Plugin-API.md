@@ -21,7 +21,7 @@ Set these fields before the entry file ends:
 | `author` | Author name. |
 | `description` | Short description. |
 | `defaultConfig` | Default settings copied into `plugin.config`. |
-| `doAutoReload` | Plugin reload preference. |
+| `doAutoReload` | Unused field in the checked published core; setting it does not enable automatic reload. |
 
 SRCC fills these fields:
 
@@ -140,13 +140,13 @@ plugins:
 ## Find another plugin
 
 ```lua
-local other = hook.getPluginByName("Other Plugin", "plugins")
+local other = hook.getPluginByName("other_plugin", "plugins")
 if other and other.isEnabled then
 	print("Other Plugin is enabled")
 end
 ```
 
-`hook.getPluginByName` checks the display name and optional namespace.
+`hook.getPluginByName` checks `plugin.fileName` case-insensitively and accepts an optional namespace. It does not search `plugin.name`. For `plugins/other_plugin.lua`, use `"other_plugin"`.
 
 Use autocomplete for command or console helpers:
 

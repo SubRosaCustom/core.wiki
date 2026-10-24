@@ -104,3 +104,9 @@ loadConfig("config-development.yml")
 Do not call functions that start with `__src_`. They join SRCC to the native client runtime.
 
 Use `onServerEvent`, `emitServerEvent`, `blob`, `loadConfig`, and `discoverNewPlugins` instead.
+
+## Queueing and transport
+
+`emitServerEvent` returns queue acceptance, not proof of delivery or handler success. Ordinary event delivery is reliable and unordered. The encoded argument block has a maximum of 256 KiB, including serialization overhead, and the server can advertise a lower limit. Full queues and oversized payloads return `false`.
+
+A disconnect discards pending transfers. If a request ran before the disconnect, the sender may not receive its result. Use explicit application replies and operation IDs for requests that must not execute twice. See [Versions and compatibility](Versions-and-compatibility) before using local-only latest-state events.

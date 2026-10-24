@@ -30,7 +30,7 @@ The function removes itself after it runs.
 local overridden = hook.run("MyEvent", value)
 ```
 
-Use `hook.continue` or `hook.override` as a hook result:
+Return `nil` to run later handlers, `hook.continue` to stop them without overriding the native event, or `hook.override` to stop them and report an override:
 
 ```lua
 plugin:addHook("ExitGameCall", function()
@@ -39,7 +39,7 @@ plugin:addHook("ExitGameCall", function()
 		return hook.override
 	end
 
-	return hook.continue
+	return nil
 end)
 ```
 
@@ -69,10 +69,13 @@ SRCC enables known native events when a registered hook needs them. Plugins norm
 | `DrawModels` | Queue or inspect model drawing. |
 | `DrawHuman` | Draw work for one human. Receives `human`. |
 | `DrawHumanLabels` | Draw one player label. Receives player and screen values. |
+| `DrawMap` | Draw after the map image; project coordinates explicitly. |
 | `DrawMapMarkers` | Draw map and minimap markers. |
 | `DrawMapMenu` | Draw the full map menu. |
 | `DrawMenuItems` | Add native menu items. |
-| `PostDrawMenuItems` | Add native menu items after stock items. |
+| `PostDrawMenuItems` | Draw after stock menu items. |
+| `DrawPlayerMenus` | Runs before a player menu; native drawing always continues. |
+| `PostDrawPlayerMenus` | Runs after a player menu. |
 | `PlayerControlHandler` | Runs around local player control. |
 | `PostPlayerControlHandler` | Runs after local player control. |
 | `WriteClientData` | Runs while the client writes its player input packet. |

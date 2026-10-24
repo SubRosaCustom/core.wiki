@@ -59,3 +59,5 @@ Do not send game userdata such as a `Player` or `Human` through an event. Send a
 ## Lua editor types are missing
 
 Add the files under `.meta/template` to your Lua Language Server workspace library. Keep them on the same version as the SRCC runtime used by the server.
+
+For missing resources, verify selected asset ownership before changing the Lua path; see [Drawing and models](Drawing-and-models). For unsupported standard libraries, see [Lua environment](Lua-environment). Check [Versions and compatibility](Versions-and-compatibility) when development-only APIs are missing.

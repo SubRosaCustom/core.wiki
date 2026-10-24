@@ -17,6 +17,9 @@
 - [Events and binary data](Events-and-binary-data)
 - [Troubleshooting](Troubleshooting)
 
+- [Versions and compatibility](Versions-and-compatibility)
+- [Lua environment](Lua-environment)
+
 ## SRC
 
 - [Sub Rosa: Custom](https://github.com/SubRosaCustom)

@@ -111,7 +111,7 @@ local font = renderer:loadFont("font/custom.ttf")
 renderer.textFont = font
 ```
 
-Use `SrcRendererMenu` only inside `DrawMenuItems` and `PostDrawMenuItems`.
+Use `SrcRendererMenu` in native menu contexts such as `DrawMenuItems` and `DrawPlayerMenus`. `PostDrawMenuItems` also supports post-menu drawing. Check the hook metadata for context and return-value rules; `DrawPlayerMenus` does not suppress native menu drawing.
 
 ## Sound and particle types
 

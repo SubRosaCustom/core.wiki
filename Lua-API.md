@@ -5,7 +5,7 @@ SRCC combines two Lua API layers:
 1. Native functions and types exposed by the SRC client.
 2. High-level helpers added by SRCC.
 
-The current API definitions are kept in these files:
+API definitions for the checked published revision are kept in these files; consult [Versions and compatibility](Versions-and-compatibility) before using newer main-branch metadata:
 
 - [`globals.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/globals.lua)
 - [`types.lua`](https://github.com/SubRosaCustom/core/blob/main/.meta/template/types.lua)
@@ -79,3 +79,5 @@ Some native fields are read-only because the game owns them. Lua Language Server
 - [Game objects](Game-objects)
 - [Math, physics, and textures](Math-physics-and-textures)
 - [Events and binary data](Events-and-binary-data)
+
+See [Lua environment](Lua-environment) for sandbox limits, [Versions and compatibility](Versions-and-compatibility) for the published baseline, and [Plugins and modes](Plugins-and-modes) for resource and reload ownership.

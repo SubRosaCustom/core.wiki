@@ -106,7 +106,7 @@ Every successful `pushWorldTransform` needs one `popWorldTransform`.
 ## Load and draw a CMO model
 
 ```lua
-local model_id = renderer:loadCMO("custom_crate")
+local model_id = renderer:loadCMO("data/model/custom_crate.cmo")
 
 plugin:addHook("Draw3D", function()
 	if model_id >= 0 then
@@ -172,3 +172,21 @@ Set `nextMenuItemDisabled` before a native menu item to disable that item. The v
 `label` queues text at a screen position. The text is rendered after the menu items. Its arguments are text, X, Y, scale, and text alignment flags.
 
 Use `beginScrollablePanel` and `endScrollablePanel` around menu items that need a clipped scrolling area.
+
+## Asset ownership and model limits
+
+Place the example model at `<clientRoot>/assets/plugins/<enabledPlugin>/data/model/custom_crate.cmo`, or under the active mode owner. The client sees `data/model/custom_crate.cmo`; only the `.cmo` suffix is optional in `loadCMO`. Bare-name or implicit-directory searches are not supported. See the integration [scoped asset guide](https://github.com/SubRosaCustom/rs_integration/wiki/Scoped-assets).
+
+Lua CMO models share IDs 1001 through 1023. Loading returns `-1` on failure, including exhausted slots. Repeated names use the runtime cache; a plugin reload does not imply a fresh model budget.
+
+## Clip screen drawing
+
+```lua
+plugin:addHook("DrawUI", function()
+	renderer:beginScissor(20, 20, 260, 60)
+	renderer:drawText("Clipped text", 32, 34, 18, 1, 1, 1, 1, 0)
+	renderer:endScissor()
+end)
+```
+
+Scissor rectangles use the 1024×576 canvas. Nested rectangles intersect; end each scope before leaving the drawing operation. Pair world transforms in the same way, restoring the prior scope rather than assuming default state.
