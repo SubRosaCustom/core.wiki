@@ -154,6 +154,32 @@ local same_loader = Texture.loadFromFile("texture/icon.png")
 
 Both functions return `nil` when loading fails.
 
+## Animated spritesheets
+
+`Texture.loadSpritesheet(path, options)` loads a synced PNG sheet and returns a `TextureAnimation`. Draw `animation.texture` like any other texture.
+
+```lua
+local animation = Texture.loadSpritesheet("texture/explosion.png", {
+	columns = 8,
+	rows = 4,
+	frameCount = 30,
+	fps = 24,
+	playback = 1,
+})
+
+plugin:addHook("DrawUI", function()
+	if animation.texture then
+		renderer:drawTexture(animation.texture, 20, 20, 64, 64, 1, 1, 1, 1, 0)
+	end
+end)
+```
+
+Set either `frameWidth` and `frameHeight`, or `columns` and `rows`. `frameCount` uses frames in row-major order. `fps` defaults to 12, `playback` is 0 once, 1 loop (default) or 2 ping-pong, `direction` is 0 forward (default) or 1 reverse, and `autoplay` defaults to true.
+
+Control playback with `play`, `pause`, `stop`, `restart`, `setFrame`, `seek`, `setFps`, `setSpeed`, `setPlayback` and `setDirection`. Read `frame`, `frameCount`, `duration`, `isPlaying` and `isFinished`.
+
+Call `animation:destroy()` when you are done. It releases the texture slot and the CPU pixel buffer immediately, even if Lua still holds the handle, and `animation.texture` becomes `nil`. A sheet or image is limited to 4096 pixels per side and 64 MB per file, and all animations together share a 256 MB budget.
+
 ## JSON
 
 ```lua

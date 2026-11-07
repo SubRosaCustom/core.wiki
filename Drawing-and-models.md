@@ -190,3 +190,47 @@ end)
 ```
 
 Scissor rectangles use the 1024×576 canvas. Nested rectangles intersect; end each scope before leaving the drawing operation. Pair world transforms in the same way, restoring the prior scope rather than assuming default state.
+
+## Recolor a texture
+
+`Texture.color` returns a new texture whose color is the given red, green, blue and alpha (0-1) and whose shape comes from the source alpha. Black icons can be recolored. Call it with a dot, not a colon:
+
+```lua
+local icon = renderer:loadTexture("texture/icon.png")
+local red_icon = icon.color(1, 0, 0, 1)
+```
+
+Repeated calls with the same color return the same texture. The result is a snapshot, so coloring an animation frame does not follow later frames. Drawing functions that take a color multiply it into the texture alpha.
+
+## Project decals
+
+`decals.create(options)` projects a texture onto the world, or onto a human, vehicle or item, and returns a `Decal`.
+
+```lua
+local decal = decals.create({
+	texture = icon,
+	pos = hit_position,
+	normal = Vector(0, 1, 0),
+	size = Vector(1, 1, 0.1),
+	roll = 0,
+	color = ColorRGBA(1, 1, 1, 1),
+	blend = "alpha",
+})
+
+decal:setColor(ColorRGBA(1, 0, 0, 1))
+decal:destroy()
+```
+
+| Option | Meaning |
+| --- | --- |
+| `texture` | Required. A valid texture. |
+| `pos` | Required. World position of the decal centre, usually a hit position. |
+| `normal` | Surface normal to project against. Defaults to up `(0, 1, 0)`. |
+| `size` | Width, height and projection depth in world units. Defaults to `(1, 1, 0.1)`; each component must be between 0.001 and 64. Keep the depth small so the decal does not reach nearby surfaces. |
+| `roll` | Rotation around the normal, in radians. Defaults to 0. |
+| `color` | Tint multiplied with the texture. Defaults to white. |
+| `blend` | `"alpha"` (default) draws the lit texture over the surface. `"multiply"` darkens it and keeps the scene lighting. |
+| `attach` | A `Human`, `Vehicle` or `Item` to follow. Leave it out for a world decal. |
+| `bone` | Human bone index 0-15 to follow, only with a human `attach`. Defaults to the bone nearest `pos`. |
+
+`decals.getCount()` returns the number of live decals and `decals.clear()` destroys all of them. `Decal.isValid` becomes false once a decal is destroyed, evicted, or loses its owner. Decal counts are capped, and world decals are baked into per-surface canvases with a canvas budget, so the oldest decals can be evicted when a cap is reached.

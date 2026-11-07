@@ -31,7 +31,7 @@ The main engine hooks include:
 - `WriteClientData`
 - `ExitGameCall`
 
-Read [`hook_meta.lua`](https://github.com/SubRosaCustom/core/blob/47dda126fed8509bb3bd67cca68f8d9d3b22de82/.meta/template/hook_meta.lua) for the current arguments and return types.
+Read [`hook_meta.lua`](https://github.com/SubRosaCustom/core/blob/2d5df44650f95a6c86c7de374c04e7bb738e6c17/.meta/template/hook_meta.lua) for the current arguments and return types.
 
 ## Add a one-time hook
 

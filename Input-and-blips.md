@@ -135,3 +135,17 @@ blips:remove("shop")
 ```
 
 Remove plugin-owned blips, including `shop_icon`, in a disable handler. Blip names are global too, and `blips:add` rejects duplicates. Use `blips:update` to change an existing marker. Place `texture/shop.png` under a selected asset owner before running the icon example.
+
+## Read the mouse wheel
+
+`client.mouseWheelDelta` holds the wheel notches accumulated since it was last reset. Positive values are away from the user. Write 0 after reading it. The value accumulates across Lua runtime resets.
+
+```lua
+plugin:addHook("DrawUI", function()
+	local notches = client.mouseWheelDelta
+	if notches ~= 0 then
+		client.mouseWheelDelta = 0
+		print("wheel", notches)
+	end
+end)
+```

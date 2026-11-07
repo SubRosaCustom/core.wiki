@@ -2,7 +2,7 @@
 
 This page shows where every SRC client Lua type comes from and how you normally get it.
 
-Read [`types.lua`](https://github.com/SubRosaCustom/core/blob/47dda126fed8509bb3bd67cca68f8d9d3b22de82/.meta/template/types.lua) for every field and its exact type. A locked field is read-only.
+Read [`types.lua`](https://github.com/SubRosaCustom/core/blob/2d5df44650f95a6c86c7de374c04e7bb738e6c17/.meta/template/types.lua) for every field and its exact type. A locked field is read-only.
 
 ## Math and color types
 

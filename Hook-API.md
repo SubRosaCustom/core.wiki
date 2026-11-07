@@ -81,7 +81,7 @@ SRCC enables known native events when a registered hook needs them. Plugins norm
 | `WriteClientData` | Runs while the client writes its player input packet. |
 | `ExitGameCall` | Runs when the user tries to leave the game. |
 
-Read [`hook_meta.lua`](https://github.com/SubRosaCustom/core/blob/47dda126fed8509bb3bd67cca68f8d9d3b22de82/.meta/template/hook_meta.lua) for the exact arguments.
+Read [`hook_meta.lua`](https://github.com/SubRosaCustom/core/blob/2d5df44650f95a6c86c7de374c04e7bb738e6c17/.meta/template/hook_meta.lua) for the exact arguments.
 
 ## Draw a player label
 

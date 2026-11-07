@@ -1,25 +1,30 @@
 # Versions and compatibility
 
-These guides were checked on October 25, 2026 against [published `core` source `47dda12`](https://github.com/SubRosaCustom/core/tree/47dda126fed8509bb3bd67cca68f8d9d3b22de82). A source revision identifies the implementation checked here; it does not prove which binaries a server or player runs.
+These guides were checked on November 7, 2026 against [`core` release 0.9.9 at `2d5df44`](https://github.com/SubRosaCustom/core/tree/2d5df44) and the [client `v0.9.9`](https://github.com/SubRosaCustom/client/releases/tag/v0.9.9) source. A source revision identifies the implementation checked here; it does not prove which binaries a server or player runs.
 
-## Published transport
+## Transport
 
-Published integration uses control protocol 9. Use matching client and server protocol versions; the handshake rejects mismatches. Deploy and roll back compatible client/integration versions together. Core supplies the Lua event API, while the native client and integration implement transport.
+Release 0.9.9 uses control protocol 10, which adds batched reliable UDP sends and latest-state events. Use matching client and `rs_integration` versions; the handshake rejects mismatches. Deploy and roll back the client and `rs_integration` together. Core supplies the Lua event API, while the native client and integration implement transport.
 
-## Local development, absent from the published baseline
-
-Local development adds protocol 10 batching and latest-state events. These are not part of the published revisions checked above. Do not call these APIs on a protocol-9 deployment:
+## Latest-state events
 
 ```lua
--- Local protocol-10 core only:
+-- Core, client to server:
 emitServerEventLatest("preview.position", x, y, z)
 
--- Local protocol-10 integration only:
+-- rs_integration, server to client:
 src.emitClientEventLatest(player, "preview.position", x, y, z)
 ```
 
 The existing event handlers receive latest-state values. Each peer allows 32 distinct latest-state names per session and an encoded argument block of at most 485 bytes. A newer unsent value replaces the queued value for the same name. There are no receipts, processing results, or retries; the final update can be lost. Keep purchases, permissions, lifecycle actions, and other required actions on ordinary reliable events.
 
-Local changes must ship with matching client/integration support. Recheck limits and signatures against the development revision before deployment; this section is not a release announcement.
+## Added in 0.9.9
 
-Native details in these guides were also checked against local client source `3fe7bf6`, including sandbox restrictions, unsupported rigid-body methods, and the Lua CMO slot budget. These checks are source evidence, not a claim that a particular client release contains that revision.
+- `decals` library and `Decal` handle: see [Drawing and models](Drawing-and-models).
+- `Texture.color(r, g, b, a)` recolors a texture and keeps its alpha; it replaces the earlier color mask.
+- `Texture.loadSpritesheet` and `TextureAnimation`: see [Math, physics, and textures](Math-physics-and-textures).
+- `client.mouseWheelDelta`: see [Input and blips](Input-and-blips).
+- `hooks.DrawMap` draws on the map and minimap.
+- `os.clock`, `os.time`, `os.date`, `string.pack`, `string.unpack`, `string.packsize`, `math.type`, `math.tointeger` and `math.ult`: see [Lua environment](Lua-environment).
+- Event values that are truncated or malformed are rejected.
+- A server can disable tire marks for connected clients with `config.src.disableClientTiremarks` in `rs_integration`. Older clients ignore the field and cannot enforce it.
