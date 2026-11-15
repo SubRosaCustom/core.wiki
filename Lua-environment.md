@@ -12,4 +12,4 @@ The Lua allocator is limited to 1 GiB. Spritesheets and images are limited to 40
 
 Keep textures, models, and sounds in selected asset owners and load them through their public resource APIs. Use `loadConfig` for synced YAML.
 
-This description checks client `v0.9.9` and core `2d5df44`. It does not establish the contents of a released client binary. See [Versions and compatibility](Versions-and-compatibility).
+This description checks core `0ad2b8d` and the matching client source. It does not establish the contents of a released client binary. See [Versions and compatibility](Versions-and-compatibility).

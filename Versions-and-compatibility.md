@@ -1,10 +1,10 @@
 # Versions and compatibility
 
-These guides were checked on November 7, 2026 against [`core` release 0.9.9 at `2d5df44`](https://github.com/SubRosaCustom/core/tree/2d5df44) and the [client `v0.9.9`](https://github.com/SubRosaCustom/client/releases/tag/v0.9.9) source. A source revision identifies the implementation checked here; it does not prove which binaries a server or player runs.
+These guides were checked on November 16, 2026 against [`core` at `0ad2b8d`](https://github.com/SubRosaCustom/core/tree/0ad2b8d) and the matching client source. A source revision identifies the implementation checked here; it does not prove which binaries a server or player runs.
 
 ## Transport
 
-Release 0.9.9 uses control protocol 10, which adds batched reliable UDP sends and latest-state events. Use matching client and `rs_integration` versions; the handshake rejects mismatches. Deploy and roll back the client and `rs_integration` together. Core supplies the Lua event API, while the native client and integration implement transport.
+Current source uses control protocol 11, which does not accept older clients; protocol 10 added batched reliable UDP sends and latest-state events. Use matching client and `rs_integration` versions; the handshake rejects mismatches. Deploy and roll back the client and `rs_integration` together. Core supplies the Lua event API, while the native client and integration implement transport.
 
 ## Latest-state events
 
