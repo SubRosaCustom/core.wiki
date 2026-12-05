@@ -1,6 +1,6 @@
 # Drawing and models
 
-Screen drawing uses a virtual `1024 x 576` space. Draw inside the correct hook.
+Screen-space UI uses a virtual `1024 × 576` coordinate space at every window resolution. Use `DrawUI` for HUD text and rectangles. Use `RenderFrame` for frame-level changes such as setting `client.sunAngle`.
 
 ## Draw text and rectangles
 
@@ -17,6 +17,29 @@ Other 2D shape functions are:
 renderer:drawSquare2D(x, y, size, r, g, b, a)
 renderer:drawRectangleRotated2D(x, y, width, height, yaw, r, g, b, a)
 ```
+
+## Project a world position onto the map
+
+`DrawMap` runs on the fullscreen map and the minimap after the map image draws. Pass the current hook transform to `renderer:getMapCoordinates` along with your world X and Z. It returns two map drawing coordinates.
+
+```lua
+---@type Plugin
+local plugin = ...
+local worldX, worldZ = 100, 200
+
+plugin:addHook("DrawMap", function(originX, originZ, scale, mapX, mapY, yaw, minimap)
+	local sx, sy = renderer:getMapCoordinates(worldX, worldZ, originX, originZ, scale, mapX, mapY, yaw)
+	renderer:drawSquare2D(sx, sy, 4 * scale, 1, 0, 0, 1)
+end)
+```
+
+The fullscreen map passes zero for `mapX`, `mapY`, and `yaw`. On the minimap these arguments supply its center and current map rotation. Use the hook's `scale` to convert world-sized markers to map size. For a fixed-size marker, pass a constant to `drawSquare2D`.
+
+`DrawMapMarkers` has a separate signature. It can omit the minimap-only arguments, so use `DrawMap` for the example above. If a marker is offset or projects to `0, 0`, check that you supplied world X/Z and all five transform values from the same `DrawMap` call.
+
+## Drawing world labels
+
+Use `DrawWorldLabels` for custom labels during normal play. It runs after native player labels with depth writes off and the label font selected. Native game-mode helpers such as `client:drawSaviorLabels()` also belong in this pass.
 
 ## Convert a world position to the screen
 

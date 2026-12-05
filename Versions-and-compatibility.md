@@ -6,6 +6,12 @@ These guides were checked on November 16, 2026 against [`core` at `0ad2b8d`](htt
 
 Current source uses control protocol 11, which does not accept older clients; protocol 10 added batched reliable UDP sends and latest-state events. Use matching client and `rs_integration` versions; the handshake rejects mismatches. Deploy and roll back the client and `rs_integration` together. Core supplies the Lua event API, while the native client and integration implement transport.
 
+## Added in 1.1.0
+
+- Game-mode bindings for round state, camera presets, rosters, map and mission data, player menus, buildings, and corporations.
+- `DrawWorldLabels`, `renderer:drawMapCircleOutline`, `client.invertMouse`, and `Human.team`.
+- An internal event-name hash cache. Event names and their hashes stay the same.
+
 ## Latest-state events
 
 ```lua

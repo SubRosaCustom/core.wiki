@@ -2,7 +2,7 @@
 
 Sub Rosa: Custom Core (SRCC) is the standard client-side Lua runtime for SRC. It gives server developers a plugin system, modes, hooks, input bindings, config loading, blips, and client-to-server events.
 
-SRCC is similar to RosaServerCore, but it runs inside the player's SRC client.
+RosaServerCore runs on the server. SRCC runs inside the player's SRC client. A server can use both: keep RosaServerCore in the server's script tree and install SRCC under `subrosacustom/scripts/` for client sync.
 
 You can run SRC without SRCC if you write your own client Lua runtime. Most servers should use SRCC.
 

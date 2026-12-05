@@ -1,5 +1,11 @@
 # Input and blips
 
+## Cursor for a custom menu
+
+Set `client.enableMouse = true` when opening a custom menu, then set it to `false` when closing it. Use `client.mouse` for the cursor and button state. Reset your menu state on plugin disable. The client clears `enableMouse` when it rebuilds Lua.
+
+`client.isTabMenu` controls the native Tab player list. Use `enableMouse` when your own UI just needs a cursor.
+
 ## Bind a toggle key
 
 A toggle callback runs on press and release:

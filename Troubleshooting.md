@@ -22,7 +22,11 @@ The file must start by reading the plugin object:
 local plugin = ...
 ```
 
-Check the client console for `Failed to load plugin` and the Lua error that follows it.
+Check for Lua errors in your SRC script on the client. Start with the first error and fix it before debugging server events or drawing. For example, a mode entry begins with `local mode = ...` and registers hooks through `mode:addHook`. A plugin entry uses `local plugin = ...` and `plugin:addHook`. Mixing the two can stop the client entry file before its hooks are registered. The RosaServer console does not report that client-side failure.
+
+## A rectangle appears briefly or never draws
+
+Register the rectangle in `DrawUI`, and check that the visibility flag remains true while the panel is open. Call `renderer:drawRectangle2D(...)` with a colon so Lua supplies `self`. The drawing area uses virtual `1024 × 576` coordinates. See [Drawing and models](Drawing-and-models).
 
 ## Plugin config does not apply
 
@@ -60,6 +64,6 @@ Do not send game userdata such as a `Player` or `Human` through an event. Send a
 
 ## Lua editor types are missing
 
-Add the files under `.meta/template` to your Lua Language Server workspace library. Keep them on the same version as the SRCC runtime used by the server.
+Add Core’s `.meta/template` directory to the Lua Language Server workspace library for client scripts. For server scripts, use the RosaServer and `rs_integration` metadata in the server workspace. For example, `src.setItemTypeModel` is declared in the integration’s `.meta/template/globals.lua`. Match the metadata to the version you run.
 
 For missing resources, verify selected asset ownership before changing the Lua path; see [Drawing and models](Drawing-and-models). For unsupported standard libraries, see [Lua environment](Lua-environment). Check [Versions and compatibility](Versions-and-compatibility) when development-only APIs are missing.

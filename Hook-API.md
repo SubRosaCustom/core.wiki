@@ -71,7 +71,8 @@ SRCC enables known native events when a registered hook needs them. Plugins norm
 | `DrawHumanLabels` | Draw one player label. Receives player and screen values. |
 | `DrawMap` | Draw after the map image; project coordinates explicitly. |
 | `DrawMapMarkers` | Draw map and minimap markers. |
-| `DrawMapMenu` | Draw the full map menu. |
+| `DrawWorldLabels` | Draw world labels after native player labels. |
+| `DrawMapMenu` | Draw after the SRC game-info layer, including rosters and map backgrounds. Skipped when the native game-info draw is restored. |
 | `DrawMenuItems` | Add native menu items. |
 | `PostDrawMenuItems` | Draw after stock menu items. |
 | `DrawPlayerMenus` | Runs before a player menu; native drawing always continues. |

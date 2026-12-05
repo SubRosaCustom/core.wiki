@@ -26,7 +26,8 @@ The main engine hooks include:
 - `RenderFrame` and `PostRenderFrame`
 - `DrawUI`, `Draw3D`, and `DrawModels`
 - `DrawHuman` and `DrawHumanLabels`
-- `DrawMapMenu` and `DrawMapMarkers`
+- `DrawMap`, `DrawMapMenu`, and `DrawMapMarkers`
+- `DrawWorldLabels` after native player labels
 - `PlayerControlHandler` and `PostPlayerControlHandler`
 - `WriteClientData`
 - `ExitGameCall`
