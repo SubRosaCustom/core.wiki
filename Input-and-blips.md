@@ -20,7 +20,9 @@ plugin:addEnableHandler(function()
 end)
 ```
 
-The arguments are the bind name, scancode, callback, toggle mode, and priority. Lower priorities run first.
+The arguments are the bind name, scancode, callback, toggle mode, and priority. Toggle mode defaults to `true` and priority to `100`. Lower priorities run first.
+
+The key is an [SDL scancode](https://wiki.libsdl.org/SDL2/SDL_Scancode) (`SDL_SCANCODE_*`), not an SDL keycode. It names a physical key position, so it does not change with the keyboard layout. Pass the number: `63` is F6, `64` is F7, and `24` is U.
 
 ## Bind every key state
 
